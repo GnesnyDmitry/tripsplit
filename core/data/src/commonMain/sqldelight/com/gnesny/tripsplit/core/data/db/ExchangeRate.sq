@@ -1,0 +1,16 @@
+-- Latest downloaded snapshot only: every refresh replaces the whole table.
+CREATE TABLE exchange_rate (
+    currency TEXT NOT NULL PRIMARY KEY,
+    base TEXT NOT NULL,
+    rate REAL NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+
+selectAll:
+SELECT * FROM exchange_rate;
+
+insert:
+INSERT INTO exchange_rate(currency, base, rate, updated_at) VALUES (?, ?, ?, ?);
+
+deleteAll:
+DELETE FROM exchange_rate;

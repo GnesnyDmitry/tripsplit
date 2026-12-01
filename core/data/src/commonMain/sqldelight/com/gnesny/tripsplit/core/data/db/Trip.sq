@@ -1,0 +1,35 @@
+CREATE TABLE trip (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    base_currency TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+);
+
+CREATE TABLE member (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    trip_id INTEGER NOT NULL REFERENCES trip(id) ON DELETE CASCADE,
+    name TEXT NOT NULL
+);
+
+CREATE INDEX member_trip_id ON member(trip_id);
+
+selectAll:
+SELECT * FROM trip;
+
+selectById:
+SELECT * FROM trip WHERE id = ?;
+
+selectAllMembers:
+SELECT * FROM member ORDER BY id;
+
+selectMembersByTrip:
+SELECT * FROM member WHERE trip_id = ? ORDER BY id;
+
+insert:
+INSERT INTO trip(name, base_currency, created_at) VALUES (?, ?, ?);
+
+insertMember:
+INSERT INTO member(trip_id, name) VALUES (?, ?);
+
+lastInsertedId:
+SELECT last_insert_rowid();

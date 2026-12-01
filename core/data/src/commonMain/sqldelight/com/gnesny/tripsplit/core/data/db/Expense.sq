@@ -1,0 +1,48 @@
+CREATE TABLE expense (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    trip_id INTEGER NOT NULL REFERENCES trip(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL,
+    paid_by INTEGER NOT NULL REFERENCES member(id),
+    created_at INTEGER NOT NULL
+);
+
+CREATE TABLE expense_participant (
+    expense_id INTEGER NOT NULL REFERENCES expense(id) ON DELETE CASCADE,
+    member_id INTEGER NOT NULL REFERENCES member(id),
+    PRIMARY KEY (expense_id, member_id)
+);
+
+CREATE INDEX expense_trip_id ON expense(trip_id);
+
+selectAll:
+SELECT * FROM expense;
+
+selectByTrip:
+SELECT * FROM expense WHERE trip_id = ?;
+
+selectAllParticipants:
+SELECT * FROM expense_participant;
+
+selectParticipantsByTrip:
+SELECT participant.*
+FROM expense_participant participant
+JOIN expense ON expense.id = participant.expense_id
+WHERE expense.trip_id = ?;
+
+insert:
+INSERT INTO expense(trip_id, title, amount_minor, currency, paid_by, created_at)
+VALUES (?, ?, ?, ?, ?, ?);
+
+insertParticipant:
+INSERT INTO expense_participant(expense_id, member_id) VALUES (?, ?);
+
+deleteParticipants:
+DELETE FROM expense_participant WHERE expense_id = ?;
+
+delete:
+DELETE FROM expense WHERE id = ?;
+
+lastInsertedId:
+SELECT last_insert_rowid();
