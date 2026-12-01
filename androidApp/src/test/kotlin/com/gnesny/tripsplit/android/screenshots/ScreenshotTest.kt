@@ -8,9 +8,11 @@ import com.gnesny.tripsplit.core.designsystem.theme.TripSplitTheme
 import com.gnesny.tripsplit.core.domain.model.CurrencyCode
 import com.gnesny.tripsplit.core.domain.model.Money
 import com.gnesny.tripsplit.core.domain.model.TripId
+import com.gnesny.tripsplit.core.domain.model.sum
 import com.gnesny.tripsplit.feature.expenses.add.AddExpenseScreen
 import com.gnesny.tripsplit.feature.expenses.add.AddExpenseState
 import com.gnesny.tripsplit.feature.expenses.detail.ExpenseRow
+import com.gnesny.tripsplit.feature.expenses.detail.MemberSpending
 import com.gnesny.tripsplit.feature.expenses.detail.TripDetailScreen
 import com.gnesny.tripsplit.feature.expenses.detail.TripDetailState
 import com.gnesny.tripsplit.feature.settleup.MemberBalance
@@ -30,8 +32,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Renders every main screen with demo data. `./gradlew :androidApp:recordRoborazziDebug` refreshes
- * the images in `docs/screenshots`, `verifyRoborazziDebug` fails on visual regressions.
+ * Renders every main screen with demo data, in light and dark theme. `./gradlew :androidApp:recordRoborazziDebug`
+ * refreshes the golden images in `androidApp/screenshots`, `verifyRoborazziDebug` fails on visual regressions.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -39,66 +41,24 @@ import org.robolectric.annotation.GraphicsMode
 class ScreenshotTest {
 
     @Test
-    fun trips() = capture("1_trips") {
-        TripsScreen(
-            state = TripsState(
-                isLoading = false,
-                trips = listOf(
-                    TripCard(
-                        id = DemoTrip.trip.id,
-                        name = DemoTrip.trip.name,
-                        memberNames = DemoTrip.trip.members.map { it.name },
-                        expenseCount = DemoTrip.expenses.size,
-                        totalSpent = DemoTrip.sheet.totalSpent,
-                    ),
-                    TripCard(
-                        id = TripId(2),
-                        name = "Tokyo",
-                        memberNames = listOf("Anna", "Mika"),
-                        expenseCount = 12,
-                        totalSpent = Money(186_400, CurrencyCode.of("JPY")),
-                    ),
-                    TripCard(
-                        id = TripId(3),
-                        name = "Alps ski week",
-                        memberNames = listOf("Ben", "Dan", "Eva", "Leo", "Max"),
-                        expenseCount = 7,
-                        totalSpent = DemoTrip.eur(214_380),
-                    ),
-                ),
-            ),
-            onIntent = {},
-        )
+    fun trips() = capture("trips") { TripsScreen(state = demoTrips, onIntent = {}) }
+
+    @Test
+    fun tripsDark() = capture("trips_dark", darkTheme = true) { TripsScreen(state = demoTrips, onIntent = {}) }
+
+    @Test
+    fun tripsEmpty() = capture("trips_empty") { TripsScreen(state = TripsState(isLoading = false), onIntent = {}) }
+
+    @Test
+    fun tripDetail() = capture("trip_detail") { TripDetailScreen(state = demoTripDetail, onIntent = {}) }
+
+    @Test
+    fun tripDetailDark() = capture("trip_detail_dark", darkTheme = true) {
+        TripDetailScreen(state = demoTripDetail, onIntent = {})
     }
 
     @Test
-    fun tripDetail() = capture("2_trip_detail") {
-        TripDetailScreen(
-            state = TripDetailState(
-                isLoading = false,
-                tripName = DemoTrip.trip.name,
-                memberNames = DemoTrip.trip.members.map { it.name },
-                totalSpent = DemoTrip.sheet.totalSpent,
-                expenses = DemoTrip.expenses.map { expense ->
-                    ExpenseRow(
-                        id = expense.id,
-                        title = expense.title,
-                        amount = expense.amount,
-                        amountInBaseCurrency = expense.amount
-                            .takeIf { it.currency != CurrencyCode.EUR }
-                            ?.let { DemoTrip.converter.convert(it, CurrencyCode.EUR) },
-                        paidByName = checkNotNull(DemoTrip.trip.member(expense.paidBy)).name,
-                        participantCount = expense.splitAmong.size,
-                        createdAt = expense.createdAt,
-                    )
-                },
-            ),
-            onIntent = {},
-        )
-    }
-
-    @Test
-    fun addExpense() = capture("3_add_expense") {
+    fun addExpense() = capture("add_expense") {
         AddExpenseScreen(
             state = AddExpenseState(
                 isLoading = false,
@@ -113,31 +73,102 @@ class ScreenshotTest {
     }
 
     @Test
-    fun settleUp() = capture("4_settle_up") {
+    fun settleUp() = capture("settle_up") { SettleUpScreen(state = demoSettleUp, onIntent = {}) }
+
+    @Test
+    fun settleUpDark() = capture("settle_up_dark", darkTheme = true) {
+        SettleUpScreen(state = demoSettleUp, onIntent = {})
+    }
+
+    @Test
+    fun settleUpAllSettled() = capture("settle_up_all_settled") {
         SettleUpScreen(
-            state = SettleUpState(
-                isLoading = false,
-                totalSpent = DemoTrip.sheet.totalSpent,
-                balances = DemoTrip.sheet.balances
-                    .map { MemberBalance(it.member.name, it.net) }
-                    .sortedByDescending { it.net.minorUnits },
-                transfers = DemoTrip.settlements.map { Transfer(it.from.name, it.to.name, it.amount) },
-                ratesStatus = RatesStatus.Cached(DemoTrip.rates.updatedAt),
+            state = demoSettleUp.copy(
+                balances = demoSettleUp.balances.map { it.copy(net = DemoTrip.eur(0)) },
+                transfers = emptyList(),
             ),
             onIntent = {},
         )
     }
 
     @OptIn(ExperimentalResourceApi::class)
-    private fun capture(name: String, content: @Composable () -> Unit) {
+    private fun capture(name: String, darkTheme: Boolean = false, content: @Composable () -> Unit) {
         captureRoboImage(filePath = "$SCREENSHOT_DIR/$name.png") {
             // Robolectric does not start the content provider that hands compose resources a Context.
             PreviewContextConfigurationEffect()
-            TripSplitTheme(darkTheme = false, content = content)
+            TripSplitTheme(darkTheme = darkTheme, content = content)
         }
     }
 
     private companion object {
-        const val SCREENSHOT_DIR = "../docs/screenshots"
+        const val SCREENSHOT_DIR = "screenshots"
+
+        val demoTrips = TripsState(
+            isLoading = false,
+            trips = listOf(
+                TripCard(
+                    id = DemoTrip.trip.id,
+                    name = DemoTrip.trip.name,
+                    memberNames = DemoTrip.trip.members.map { it.name },
+                    expenseCount = DemoTrip.expenses.size,
+                    totalSpent = DemoTrip.sheet.totalSpent,
+                ),
+                TripCard(
+                    id = TripId(2),
+                    name = "Tokyo",
+                    memberNames = listOf("Anna", "Mika"),
+                    expenseCount = 12,
+                    totalSpent = Money(186_400, CurrencyCode.of("JPY")),
+                ),
+                TripCard(
+                    id = TripId(3),
+                    name = "Alps ski week",
+                    memberNames = listOf("Ben", "Dan", "Eva", "Leo", "Max"),
+                    expenseCount = 7,
+                    totalSpent = DemoTrip.eur(214_380),
+                ),
+            ),
+        )
+
+        val demoTripDetail = TripDetailState(
+            tripId = DemoTrip.trip.id,
+            isLoading = false,
+            tripName = DemoTrip.trip.name,
+            memberNames = DemoTrip.trip.members.map { it.name },
+            totalSpent = DemoTrip.sheet.totalSpent,
+            expenses = DemoTrip.expenses.map { expense ->
+                ExpenseRow(
+                    id = expense.id,
+                    title = expense.title,
+                    amount = expense.amount,
+                    amountInBaseCurrency = expense.amount
+                        .takeIf { it.currency != CurrencyCode.EUR }
+                        ?.let { DemoTrip.converter.convert(it, CurrencyCode.EUR) },
+                    paidByName = checkNotNull(DemoTrip.trip.member(expense.paidBy)).name,
+                    participantCount = expense.splitAmong.size,
+                    createdAt = expense.createdAt,
+                )
+            },
+            spending = DemoTrip.trip.members
+                .mapNotNull { member ->
+                    DemoTrip.expenses
+                        .filter { it.paidBy == member.id }
+                        .map { checkNotNull(DemoTrip.converter.convert(it.amount, CurrencyCode.EUR)) }
+                        .takeIf { it.isNotEmpty() }
+                        ?.sum(CurrencyCode.EUR)
+                        ?.let { MemberSpending(member.name, it) }
+                }
+                .sortedByDescending { it.paid.minorUnits },
+        )
+
+        val demoSettleUp = SettleUpState(
+            isLoading = false,
+            totalSpent = DemoTrip.sheet.totalSpent,
+            balances = DemoTrip.sheet.balances
+                .map { MemberBalance(it.member.name, it.net) }
+                .sortedByDescending { it.net.minorUnits },
+            transfers = DemoTrip.settlements.map { Transfer(it.from.name, it.to.name, it.amount) },
+            ratesStatus = RatesStatus.Cached(DemoTrip.rates.updatedAt),
+        )
     }
 }

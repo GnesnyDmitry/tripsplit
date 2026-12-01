@@ -64,5 +64,5 @@ dependencies {
 }
 
 roborazzi {
-    outputDir.set(rootProject.file("docs/screenshots"))
+    outputDir.set(file("screenshots"))
 }
