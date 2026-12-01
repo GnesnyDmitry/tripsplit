@@ -1,0 +1,18 @@
+<resources>
+    <string name="settle_up_title">Settle up</string>
+    <string name="settle_up_refresh_rates">Refresh exchange rates</string>
+    <string name="settle_up_rates_cached">Exchange rates from %1$s · ECB via Frankfurter</string>
+    <string name="settle_up_rates_not_needed">All expenses are in the trip currency, no exchange rates needed</string>
+    <string name="settle_up_rates_missing">No exchange rate yet for %1$s. Connect to the internet and refresh.</string>
+    <string name="settle_up_rates_updated">Exchange rates updated</string>
+    <string name="settle_up_rates_unavailable">Can\'t reach the rates service. Using cached rates.</string>
+    <string name="settle_up_total_spent">Total spent %1$s</string>
+    <string name="settle_up_balances_header">Balances</string>
+    <string name="settle_up_transfers_header">Suggested transfers</string>
+    <string name="settle_up_gets_back">gets back</string>
+    <string name="settle_up_owes">owes</string>
+    <string name="settle_up_settled">settled up</string>
+    <string name="settle_up_pays">%1$s pays %2$s</string>
+    <string name="settle_up_all_settled_title">All settled up</string>
+    <string name="settle_up_all_settled_message">Nobody owes anything. Enjoy the rest of the trip!</string>
+</resources>
