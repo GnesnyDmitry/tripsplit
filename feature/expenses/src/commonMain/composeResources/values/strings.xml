@@ -1,0 +1,28 @@
+<resources>
+    <string name="trip_detail_total_spent">Total spent</string>
+    <string name="trip_detail_total_unavailable">Some currencies have no exchange rate yet</string>
+    <string name="trip_detail_settle_up">Settle up</string>
+    <string name="trip_detail_expenses_header">Expenses</string>
+    <string name="trip_detail_add_expense">Add expense</string>
+    <string name="trip_detail_empty_title">No expenses yet</string>
+    <string name="trip_detail_empty_message">Log the first dinner, taxi or museum ticket and TripSplit will keep the balances.</string>
+    <string name="trip_detail_paid_by">Paid by %1$s</string>
+    <string name="trip_detail_converted">≈ %1$s</string>
+    <string name="trip_detail_delete_expense">Delete expense</string>
+    <plurals name="trip_detail_split_count">
+        <item quantity="one">for %1$d person</item>
+        <item quantity="other">split %1$d ways</item>
+    </plurals>
+    <string name="trip_detail_row_subtitle">%1$s · %2$s</string>
+
+    <string name="add_expense_title">Add expense</string>
+    <string name="add_expense_amount_label">Amount</string>
+    <string name="add_expense_amount_error">Enter a valid amount</string>
+    <string name="add_expense_currency_label">Currency</string>
+    <string name="add_expense_description_label">What was it for?</string>
+    <string name="add_expense_description_placeholder">Dinner at Time Out Market</string>
+    <string name="add_expense_paid_by_header">Paid by</string>
+    <string name="add_expense_split_header">Split between</string>
+    <string name="add_expense_share_per_person">%1$s per person</string>
+    <string name="add_expense_save">Save expense</string>
+</resources>
