@@ -1,0 +1,31 @@
+<resources>
+    <string name="trips_title">TripSplit</string>
+    <string name="trips_subtitle">Your trips</string>
+    <string name="trips_new_trip">New trip</string>
+    <string name="trips_empty_title">No trips yet</string>
+    <string name="trips_empty_message">Create a trip, invite your friends and start logging shared expenses.</string>
+    <string name="trips_total_spent">Total spent</string>
+    <string name="trips_card_summary">%1$s · %2$s</string>
+    <string name="trips_total_unavailable">Waiting for exchange rates</string>
+    <plurals name="trips_expense_count">
+        <item quantity="one">%1$d expense</item>
+        <item quantity="other">%1$d expenses</item>
+    </plurals>
+    <plurals name="trips_member_count">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+
+    <string name="create_trip_title">New trip</string>
+    <string name="create_trip_name_label">Trip name</string>
+    <string name="create_trip_name_placeholder">Lisbon with friends</string>
+    <string name="create_trip_currency_label">Base currency</string>
+    <string name="create_trip_currency_hint">Balances and settle-up are calculated in this currency.</string>
+    <string name="create_trip_people_header">People</string>
+    <string name="create_trip_member_label">Add a person</string>
+    <string name="create_trip_add_member">Add person</string>
+    <string name="create_trip_remove_member">Remove %1$s</string>
+    <string name="create_trip_member_duplicate">This name is already on the trip</string>
+    <string name="create_trip_members_hint">Add at least two people to split expenses.</string>
+    <string name="create_trip_save">Create trip</string>
+</resources>
