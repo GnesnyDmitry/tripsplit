@@ -16,7 +16,15 @@ naming:
 
 style:
   MagicNumber:
-    excludes: ['**/test/**', '**/commonTest/**', '**/androidHostTest/**', '**/core/testing/**', '**/designsystem/theme/**']
+    # Theme tokens and vector drawings (covers, illustrations) are literal coordinates and colors by nature.
+    excludes:
+      - '**/test/**'
+      - '**/commonTest/**'
+      - '**/androidHostTest/**'
+      - '**/core/testing/**'
+      - '**/designsystem/theme/**'
+      - '**/designsystem/cover/**'
+      - '**/designsystem/illustration/**'
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
     ignoreAnnotated: ['Composable']
@@ -36,4 +44,4 @@ Compose:
   ModifierMissing:
     active: true
   CompositionLocalAllowlist:
-    allowedCompositionLocals: ['LocalBalanceColors']
+    allowedCompositionLocals: ['LocalExtendedColors', 'LocalSharedTransitionScope', 'LocalNavAnimatedVisibilityScope']

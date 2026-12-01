@@ -1,5 +1,6 @@
 package com.gnesny.tripsplit.feature.trips.create
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -177,7 +178,7 @@ private fun MemberInput(state: CreateTripState, onIntent: (CreateTripIntent) -> 
 private fun MemberChips(members: List<String>, onRemove: (String) -> Unit) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.padding(top = 8.dp),
+        modifier = Modifier.padding(top = 8.dp).animateContentSize(),
     ) {
         members.forEach { name ->
             InputChip(

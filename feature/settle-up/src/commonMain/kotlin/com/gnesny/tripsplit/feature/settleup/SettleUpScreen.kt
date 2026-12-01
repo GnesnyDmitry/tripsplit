@@ -1,5 +1,6 @@
 package com.gnesny.tripsplit.feature.settleup
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +14,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
@@ -33,15 +33,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gnesny.tripsplit.core.designsystem.component.AnimatedMoneyText
+import com.gnesny.tripsplit.core.designsystem.component.BalanceBar
 import com.gnesny.tripsplit.core.designsystem.component.EmptyState
 import com.gnesny.tripsplit.core.designsystem.component.MemberAvatar
 import com.gnesny.tripsplit.core.designsystem.component.SectionHeader
 import com.gnesny.tripsplit.core.designsystem.component.TripSplitTopBar
 import com.gnesny.tripsplit.core.designsystem.format.DateFormatter
-import com.gnesny.tripsplit.core.designsystem.format.MoneyFormatter
+import com.gnesny.tripsplit.core.designsystem.illustration.CelebrationIllustration
+import com.gnesny.tripsplit.core.designsystem.motion.StaggeredAppear
 import com.gnesny.tripsplit.core.designsystem.theme.TripSplitTheme
+import com.gnesny.tripsplit.core.domain.model.Money
 import com.gnesny.tripsplit.core.domain.model.TripId
 import com.gnesny.tripsplit.core.mvi.ObserveEffects
 import com.gnesny.tripsplit.feature.settleup.resources.Res
@@ -60,11 +65,14 @@ import com.gnesny.tripsplit.feature.settleup.resources.settle_up_refresh_rates
 import com.gnesny.tripsplit.feature.settleup.resources.settle_up_settled
 import com.gnesny.tripsplit.feature.settleup.resources.settle_up_title
 import com.gnesny.tripsplit.feature.settleup.resources.settle_up_total_spent
+import com.gnesny.tripsplit.feature.settleup.resources.settle_up_transfer_summary
 import com.gnesny.tripsplit.feature.settleup.resources.settle_up_transfers_header
 import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
+import kotlin.math.absoluteValue
 
 @Composable
 fun SettleUpRoute(
@@ -135,33 +143,54 @@ private fun SettleUpContent(state: SettleUpState, modifier: Modifier = Modifier)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp),
     ) {
+        state.totalSpent?.let { total -> SummaryCard(total, transferCount = state.transfers.size) }
         RatesBanner(state.ratesStatus)
         if (state.ratesStatus is RatesStatus.Missing) return@Column
 
-        SectionHeader(stringResource(Res.string.settle_up_transfers_header), Modifier.padding(start = 4.dp))
+        SectionHeader(stringResource(Res.string.settle_up_transfers_header), Modifier.padding(start = 8.dp))
         if (state.transfers.isEmpty()) {
             EmptyState(
-                icon = Icons.Filled.CheckCircle,
                 title = stringResource(Res.string.settle_up_all_settled_title),
                 message = stringResource(Res.string.settle_up_all_settled_message),
+                illustration = { CelebrationIllustration() },
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            state.transfers.forEach { TransferCard(it) }
+            state.transfers.forEachIndexed { index, transfer ->
+                StaggeredAppear(index = index) { TransferCard(transfer) }
+            }
         }
 
-        SectionHeader(stringResource(Res.string.settle_up_balances_header), Modifier.padding(start = 4.dp))
-        state.totalSpent?.let { total ->
+        SectionHeader(stringResource(Res.string.settle_up_balances_header), Modifier.padding(start = 8.dp))
+        BalancesCard(state.balances)
+        Spacer(Modifier.size(24.dp))
+    }
+}
+
+@Composable
+private fun SummaryCard(totalSpent: Money, transferCount: Int) {
+    Column(
+        modifier = Modifier
+            .padding(top = 8.dp, bottom = 12.dp)
+            .fillMaxWidth()
+            .background(TripSplitTheme.heroGradient, MaterialTheme.shapes.large)
+            .padding(24.dp),
+    ) {
+        Text(
+            text = stringResource(Res.string.settle_up_total_spent).uppercase(),
+            style = MaterialTheme.typography.labelMedium,
+            color = Color.White.copy(alpha = 0.8f),
+        )
+        AnimatedMoneyText(totalSpent, style = MaterialTheme.typography.displaySmall, color = Color.White)
+        if (transferCount > 0) {
             Text(
-                text = stringResource(Res.string.settle_up_total_spent, MoneyFormatter.format(total)),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+                text = pluralStringResource(Res.plurals.settle_up_transfer_summary, transferCount, transferCount),
+                style = MaterialTheme.typography.bodyLarge,
+                color = Color.White.copy(alpha = 0.9f),
+                modifier = Modifier.padding(top = 8.dp),
             )
         }
-        state.balances.forEach { BalanceRow(it) }
-        Spacer(Modifier.size(24.dp))
     }
 }
 
@@ -190,7 +219,7 @@ private fun RatesBanner(status: RatesStatus) {
 private fun TransferCard(transfer: Transfer) {
     Card(
         shape = MaterialTheme.shapes.medium,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        colors = CardDefaults.cardColors(containerColor = TripSplitTheme.colors.card),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -208,8 +237,8 @@ private fun TransferCard(transfer: Transfer) {
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f).padding(horizontal = 14.dp),
             )
-            Text(
-                text = MoneyFormatter.format(transfer.amount),
+            AnimatedMoneyText(
+                money = transfer.amount,
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -218,30 +247,44 @@ private fun TransferCard(transfer: Transfer) {
 }
 
 @Composable
-private fun BalanceRow(balance: MemberBalance) {
+private fun BalancesCard(balances: List<MemberBalance>) {
+    val largest = balances.maxOfOrNull { it.net.minorUnits.absoluteValue }?.coerceAtLeast(1) ?: 1
+    Card(
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = TripSplitTheme.colors.card),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            balances.forEach { balance ->
+                BalanceRow(balance, fraction = balance.net.minorUnits.toFloat() / largest)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BalanceRow(balance: MemberBalance, fraction: Float) {
     val (label, color) = when {
-        balance.net.isPositive -> stringResource(Res.string.settle_up_gets_back) to TripSplitTheme.balanceColors.owed
-        balance.net.isNegative -> stringResource(Res.string.settle_up_owes) to TripSplitTheme.balanceColors.owes
+        balance.net.isPositive -> stringResource(Res.string.settle_up_gets_back) to TripSplitTheme.colors.owed
+        balance.net.isNegative -> stringResource(Res.string.settle_up_owes) to TripSplitTheme.colors.owes
         else -> stringResource(Res.string.settle_up_settled) to MaterialTheme.colorScheme.onSurfaceVariant
     }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 10.dp),
-    ) {
-        MemberAvatar(balance.name)
-        Text(
-            text = balance.name,
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f).padding(horizontal = 14.dp),
-        )
-        Column(horizontalAlignment = Alignment.End) {
-            Text(
-                text = MoneyFormatter.format(balance.net, showPlusSign = true),
+    Column(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            MemberAvatar(balance.name, size = 36.dp)
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text(text = balance.name, style = MaterialTheme.typography.titleMedium)
+                Text(text = label, style = MaterialTheme.typography.bodySmall, color = color)
+            }
+            AnimatedMoneyText(
+                money = balance.net,
+                showPlusSign = true,
                 style = MaterialTheme.typography.titleMedium,
                 color = color,
             )
-            Text(text = label, style = MaterialTheme.typography.bodySmall, color = color.copy(alpha = SECONDARY_ALPHA))
         }
+        BalanceBar(fraction = fraction, modifier = Modifier.padding(top = 10.dp))
     }
 }
 
@@ -260,5 +303,3 @@ private val SettleUpMessage.text
         SettleUpMessage.RatesUpdated -> Res.string.settle_up_rates_updated
         SettleUpMessage.RatesUnavailable -> Res.string.settle_up_rates_unavailable
     }
-
-private const val SECONDARY_ALPHA = 0.75f

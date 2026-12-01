@@ -6,7 +6,11 @@
     <string name="settle_up_rates_missing">No exchange rate yet for %1$s. Connect to the internet and refresh.</string>
     <string name="settle_up_rates_updated">Exchange rates updated</string>
     <string name="settle_up_rates_unavailable">Can\'t reach the rates service. Using cached rates.</string>
-    <string name="settle_up_total_spent">Total spent %1$s</string>
+    <string name="settle_up_total_spent">Total spent</string>
+    <plurals name="settle_up_transfer_summary">
+        <item quantity="one">%1$d transfer settles the whole trip</item>
+        <item quantity="other">%1$d transfers settle the whole trip</item>
+    </plurals>
     <string name="settle_up_balances_header">Balances</string>
     <string name="settle_up_transfers_header">Suggested transfers</string>
     <string name="settle_up_gets_back">gets back</string>

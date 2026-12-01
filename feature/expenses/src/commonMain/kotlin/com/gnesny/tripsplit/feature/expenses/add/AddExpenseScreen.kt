@@ -1,5 +1,6 @@
 package com.gnesny.tripsplit.feature.expenses.add
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,23 +22,25 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gnesny.tripsplit.core.designsystem.component.AnimatedMoneyText
 import com.gnesny.tripsplit.core.designsystem.component.CurrencyDropdown
 import com.gnesny.tripsplit.core.designsystem.component.MemberAvatar
 import com.gnesny.tripsplit.core.designsystem.component.SectionHeader
 import com.gnesny.tripsplit.core.designsystem.component.TripSplitTopBar
-import com.gnesny.tripsplit.core.designsystem.format.MoneyFormatter
+import com.gnesny.tripsplit.core.designsystem.theme.TripSplitTheme
 import com.gnesny.tripsplit.core.domain.model.Member
 import com.gnesny.tripsplit.core.domain.model.MemberId
+import com.gnesny.tripsplit.core.domain.model.Money
 import com.gnesny.tripsplit.core.domain.model.TripId
 import com.gnesny.tripsplit.core.mvi.ObserveEffects
 import com.gnesny.tripsplit.feature.expenses.resources.Res
@@ -47,8 +50,8 @@ import com.gnesny.tripsplit.feature.expenses.resources.add_expense_currency_labe
 import com.gnesny.tripsplit.feature.expenses.resources.add_expense_description_label
 import com.gnesny.tripsplit.feature.expenses.resources.add_expense_description_placeholder
 import com.gnesny.tripsplit.feature.expenses.resources.add_expense_paid_by_header
+import com.gnesny.tripsplit.feature.expenses.resources.add_expense_per_person
 import com.gnesny.tripsplit.feature.expenses.resources.add_expense_save
-import com.gnesny.tripsplit.feature.expenses.resources.add_expense_share_per_person
 import com.gnesny.tripsplit.feature.expenses.resources.add_expense_split_header
 import com.gnesny.tripsplit.feature.expenses.resources.add_expense_title
 import org.jetbrains.compose.resources.stringResource
@@ -144,10 +147,7 @@ private fun ExpenseForm(
             onClick = { onIntent(AddExpenseIntent.ParticipantToggled(it)) },
         )
         state.sharePerPerson?.let { share ->
-            SharePreview(
-                text = stringResource(Res.string.add_expense_share_per_person, MoneyFormatter.format(share)),
-                modifier = Modifier.padding(top = 20.dp),
-            )
+            SharePreview(share, Modifier.padding(top = 20.dp))
         }
     }
 }
@@ -202,17 +202,20 @@ private fun MemberChips(
 }
 
 @Composable
-private fun SharePreview(text: String, modifier: Modifier = Modifier) {
-    Surface(
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        shape = MaterialTheme.shapes.medium,
-        modifier = modifier.fillMaxWidth(),
+private fun SharePreview(share: Money, modifier: Modifier = Modifier) {
+    Row(
+        verticalAlignment = Alignment.Bottom,
+        modifier = modifier
+            .fillMaxWidth()
+            .background(TripSplitTheme.heroGradient, MaterialTheme.shapes.medium)
+            .padding(horizontal = 20.dp, vertical = 16.dp),
     ) {
+        AnimatedMoneyText(share, style = MaterialTheme.typography.headlineMedium, color = Color.White)
         Text(
-            text = text,
+            text = stringResource(Res.string.add_expense_per_person),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+            color = Color.White.copy(alpha = 0.85f),
+            modifier = Modifier.padding(start = 8.dp, bottom = 3.dp),
         )
     }
 }

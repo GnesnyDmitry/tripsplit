@@ -29,6 +29,9 @@ private val AvatarColors = listOf(
     Color(0xFF1E7A4C),
 )
 
+/** A stable color for a member, shared by their avatar and their slice in charts. */
+fun memberColor(name: String): Color = AvatarColors[name.hashCode().absoluteValue % AvatarColors.size]
+
 /** Circle with the member's initial; the color is stable for a given name. */
 @Composable
 fun MemberAvatar(
@@ -36,11 +39,10 @@ fun MemberAvatar(
     modifier: Modifier = Modifier,
     size: Dp = 40.dp,
 ) {
-    val color = AvatarColors[name.hashCode().absoluteValue % AvatarColors.size]
     Box(
         modifier = modifier
             .size(size)
-            .background(color, CircleShape),
+            .background(memberColor(name), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -59,6 +61,7 @@ fun AvatarStack(
     modifier: Modifier = Modifier,
     size: Dp = 28.dp,
     maxVisible: Int = 4,
+    borderColor: Color = MaterialTheme.colorScheme.surfaceContainerLowest,
 ) {
     Row(
         modifier = modifier,
@@ -68,7 +71,7 @@ fun AvatarStack(
             MemberAvatar(
                 name = name,
                 size = size,
-                modifier = Modifier.border(2.dp, MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape),
+                modifier = Modifier.border(2.dp, borderColor, CircleShape),
             )
         }
     }

@@ -14,6 +14,11 @@
         <item quantity="other">split %1$d ways</item>
     </plurals>
     <string name="trip_detail_row_subtitle">%1$s · %2$s</string>
+    <string name="trip_detail_who_paid">Who paid</string>
+    <plurals name="trip_detail_expenses_label">
+        <item quantity="one">expense</item>
+        <item quantity="other">expenses</item>
+    </plurals>
 
     <string name="add_expense_title">Add expense</string>
     <string name="add_expense_amount_label">Amount</string>
@@ -23,6 +28,6 @@
     <string name="add_expense_description_placeholder">Dinner at Time Out Market</string>
     <string name="add_expense_paid_by_header">Paid by</string>
     <string name="add_expense_split_header">Split between</string>
-    <string name="add_expense_share_per_person">%1$s per person</string>
+    <string name="add_expense_per_person">per person</string>
     <string name="add_expense_save">Save expense</string>
 </resources>

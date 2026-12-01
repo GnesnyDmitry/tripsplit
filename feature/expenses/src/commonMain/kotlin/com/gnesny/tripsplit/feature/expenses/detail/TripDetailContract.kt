@@ -6,13 +6,18 @@ import com.gnesny.tripsplit.core.domain.model.TripId
 import kotlin.time.Instant
 
 data class TripDetailState(
+    val tripId: TripId,
     val isLoading: Boolean = true,
     val tripName: String = "",
     val memberNames: List<String> = emptyList(),
     /** `null` while some expense currency has no exchange rate yet. */
     val totalSpent: Money? = null,
     val expenses: List<ExpenseRow> = emptyList(),
+    /** How much each member paid, in the trip currency; empty while some rate is missing. */
+    val spending: List<MemberSpending> = emptyList(),
 )
+
+data class MemberSpending(val name: String, val paid: Money)
 
 data class ExpenseRow(
     val id: ExpenseId,

@@ -59,6 +59,23 @@ class TripDetailViewModelTest : MainDispatcherTest() {
     }
 
     @Test
+    fun `spending chart sums what each member paid in the trip currency`() = runTest(testDispatcher) {
+        val viewModel = createViewModel()
+
+        viewModel.state.test {
+            skipItems(1)
+
+            assertEquals(
+                listOf(
+                    MemberSpending("Anna", Money(6_000, CurrencyCode.EUR)),
+                    MemberSpending("Ben", Money(2_000, CurrencyCode.EUR)),
+                ),
+                awaitItem().spending,
+            )
+        }
+    }
+
+    @Test
     fun `deleting an expense updates the list`() = runTest(testDispatcher) {
         val viewModel = createViewModel()
 

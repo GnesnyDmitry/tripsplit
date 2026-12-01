@@ -11,7 +11,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 
-private val LocalBalanceColors = staticCompositionLocalOf { LightBalanceColors }
+private val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }
 
 private val TripSplitShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
@@ -27,7 +27,7 @@ fun TripSplitTheme(
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(
-        LocalBalanceColors provides if (darkTheme) DarkBalanceColors else LightBalanceColors,
+        LocalExtendedColors provides if (darkTheme) DarkExtendedColors else LightExtendedColors,
     ) {
         MaterialTheme(
             colorScheme = if (darkTheme) DarkColors else LightColors,
@@ -40,10 +40,10 @@ fun TripSplitTheme(
 
 /** Access to design tokens that extend [MaterialTheme]. */
 object TripSplitTheme {
-    val balanceColors: BalanceColors
+    val colors: ExtendedColors
         @Composable
         @ReadOnlyComposable
-        get() = LocalBalanceColors.current
+        get() = LocalExtendedColors.current
 
     val heroGradient: Brush
         get() = Brush.linearGradient(listOf(LagoonGradientStart, LagoonGradientEnd))
