@@ -3,13 +3,13 @@ package com.gnesny.tripsplit.core.domain.balance
 import com.gnesny.tripsplit.core.domain.ANNA
 import com.gnesny.tripsplit.core.domain.BEN
 import com.gnesny.tripsplit.core.domain.CLARA
+import com.gnesny.tripsplit.core.domain.amount
 import com.gnesny.tripsplit.core.domain.expense
 import com.gnesny.tripsplit.core.domain.model.CurrencyCode
 import com.gnesny.tripsplit.core.domain.model.ExchangeRates
 import com.gnesny.tripsplit.core.domain.model.Expense
 import com.gnesny.tripsplit.core.domain.model.Money
 import com.gnesny.tripsplit.core.domain.model.Trip
-import com.gnesny.tripsplit.core.domain.amount
 import com.gnesny.tripsplit.core.domain.money.CurrencyConverter
 import com.gnesny.tripsplit.core.domain.trip
 import kotlin.test.Test

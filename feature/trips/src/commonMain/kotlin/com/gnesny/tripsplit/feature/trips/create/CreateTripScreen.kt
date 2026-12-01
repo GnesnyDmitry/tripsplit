@@ -58,7 +58,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun CreateTripRoute(
-    onTripCreated: (TripId) -> Unit,
+    onTripCreate: (TripId) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: CreateTripViewModel = koinViewModel(),
@@ -66,7 +66,7 @@ fun CreateTripRoute(
     val state by viewModel.state.collectAsStateWithLifecycle()
     ObserveEffects(viewModel.effects) { effect ->
         when (effect) {
-            is CreateTripEffect.TripCreated -> onTripCreated(effect.id)
+            is CreateTripEffect.TripCreated -> onTripCreate(effect.id)
             CreateTripEffect.NavigateBack -> onBack()
         }
     }

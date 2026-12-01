@@ -39,13 +39,13 @@ class AddExpenseViewModel(
             is AddExpenseIntent.AmountChanged -> setState { copy(amountInput = intent.input) }
             is AddExpenseIntent.CurrencySelected -> setState { copy(currency = intent.currency) }
             is AddExpenseIntent.PayerSelected -> setState { copy(paidBy = intent.memberId) }
-            is AddExpenseIntent.ParticipantToggled -> setState {
-                copy(splitAmong = if (intent.memberId in splitAmong) splitAmong - intent.memberId else splitAmong + intent.memberId)
-            }
+            is AddExpenseIntent.ParticipantToggled -> setState { copy(splitAmong = splitAmong.toggle(intent.memberId)) }
             AddExpenseIntent.Save -> save()
             AddExpenseIntent.Back -> sendEffect(AddExpenseEffect.NavigateBack)
         }
     }
+
+    private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item
 
     private fun save() {
         val state = currentState

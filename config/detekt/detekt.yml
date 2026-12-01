@@ -1,0 +1,39 @@
+# Built on top of detekt's default config (buildUponDefaultConfig = true); only deviations are listed.
+
+complexity:
+  LongParameterList:
+    # Composables take state, callbacks and a modifier by design; test builders take defaults.
+    ignoreAnnotated: ['Composable']
+    excludes: ['**/test/**', '**/commonTest/**', '**/androidHostTest/**', '**/core/testing/**']
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    excludes: ['**/test/**', '**/commonTest/**', '**/androidHostTest/**']
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable', 'Test']
+
+style:
+  MagicNumber:
+    excludes: ['**/test/**', '**/commonTest/**', '**/androidHostTest/**', '**/core/testing/**', '**/designsystem/theme/**']
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated: ['Composable']
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
+
+formatting:
+  # Compose and test names legitimately break ktlint's function-naming rule.
+  FunctionName:
+    active: false
+  MaximumLineLength:
+    maxLineLength: 120
+  Filename:
+    active: false
+
+Compose:
+  ModifierMissing:
+    active: true
+  CompositionLocalAllowlist:
+    allowedCompositionLocals: ['LocalBalanceColors']

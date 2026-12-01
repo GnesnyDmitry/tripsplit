@@ -4,11 +4,11 @@ import com.gnesny.tripsplit.core.domain.ANNA
 import com.gnesny.tripsplit.core.domain.BEN
 import com.gnesny.tripsplit.core.domain.CLARA
 import com.gnesny.tripsplit.core.domain.DAN
+import com.gnesny.tripsplit.core.domain.amount
 import com.gnesny.tripsplit.core.domain.model.CurrencyCode
 import com.gnesny.tripsplit.core.domain.model.Member
 import com.gnesny.tripsplit.core.domain.model.MemberId
 import com.gnesny.tripsplit.core.domain.model.Money
-import com.gnesny.tripsplit.core.domain.amount
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -18,15 +18,15 @@ class CurrencyConverter(private val rates: ExchangeRates?) {
     /** Returns `null` when a rate for either currency is unknown. */
     fun convert(money: Money, target: CurrencyCode): Money? {
         if (money.currency == target) return money
-        val sourceRate = rates?.rateOf(money.currency) ?: return null
-        val targetRate = rates.rateOf(target) ?: return null
-
-        val majorUnits = money.minorUnits / 10.0.pow(money.currency.fractionDigits)
-        val converted = majorUnits / sourceRate * targetRate
-        return Money(
-            minorUnits = (converted * 10.0.pow(target.fractionDigits)).roundToLong(),
-            currency = target,
-        )
+        val sourceRate = rates?.rateOf(money.currency)
+        val targetRate = rates?.rateOf(target)
+        return if (sourceRate != null && targetRate != null) {
+            val majorUnits = money.minorUnits / 10.0.pow(money.currency.fractionDigits)
+            val converted = majorUnits / sourceRate * targetRate
+            Money((converted * 10.0.pow(target.fractionDigits)).roundToLong(), target)
+        } else {
+            null
+        }
     }
 
     fun canConvert(from: CurrencyCode, to: CurrencyCode): Boolean =

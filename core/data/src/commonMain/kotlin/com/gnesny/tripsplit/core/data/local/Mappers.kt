@@ -2,9 +2,6 @@ package com.gnesny.tripsplit.core.data.local
 
 import com.gnesny.tripsplit.core.data.db.Exchange_rate
 import com.gnesny.tripsplit.core.data.db.Expense_participant
-import com.gnesny.tripsplit.core.data.db.Member as MemberEntity
-import com.gnesny.tripsplit.core.data.db.Trip as TripEntity
-import com.gnesny.tripsplit.core.data.db.Expense as ExpenseEntity
 import com.gnesny.tripsplit.core.domain.model.CurrencyCode
 import com.gnesny.tripsplit.core.domain.model.ExchangeRates
 import com.gnesny.tripsplit.core.domain.model.Expense
@@ -15,6 +12,9 @@ import com.gnesny.tripsplit.core.domain.model.Money
 import com.gnesny.tripsplit.core.domain.model.Trip
 import com.gnesny.tripsplit.core.domain.model.TripId
 import kotlin.time.Instant
+import com.gnesny.tripsplit.core.data.db.Expense as ExpenseEntity
+import com.gnesny.tripsplit.core.data.db.Member as MemberEntity
+import com.gnesny.tripsplit.core.data.db.Trip as TripEntity
 
 internal fun TripEntity.toDomain(members: List<MemberEntity>) = Trip(
     id = TripId(id),

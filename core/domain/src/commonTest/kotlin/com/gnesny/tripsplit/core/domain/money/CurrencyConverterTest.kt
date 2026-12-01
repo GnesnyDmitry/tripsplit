@@ -1,9 +1,9 @@
 package com.gnesny.tripsplit.core.domain.money
 
+import com.gnesny.tripsplit.core.domain.amount
 import com.gnesny.tripsplit.core.domain.model.CurrencyCode
 import com.gnesny.tripsplit.core.domain.model.ExchangeRates
 import com.gnesny.tripsplit.core.domain.model.Money
-import com.gnesny.tripsplit.core.domain.amount
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

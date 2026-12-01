@@ -12,12 +12,12 @@ import com.gnesny.tripsplit.core.domain.repository.ExchangeRateRepository
 import com.gnesny.tripsplit.core.domain.repository.RatesRefreshResult
 import io.ktor.client.plugins.ResponseException
 import io.ktor.serialization.ContentConvertException
-import kotlin.time.Clock
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.io.IOException
+import kotlin.time.Clock
 
 /**
  * The database is the single source of truth: the UI always reads cached rates,

@@ -3,8 +3,8 @@ package com.gnesny.tripsplit.core.domain.usecase
 import app.cash.turbine.test
 import com.gnesny.tripsplit.core.domain.balance.BalanceCalculator
 import com.gnesny.tripsplit.core.domain.balance.BalanceResult
-import com.gnesny.tripsplit.core.domain.balance.Settlement
 import com.gnesny.tripsplit.core.domain.balance.SettleUpPlanner
+import com.gnesny.tripsplit.core.domain.balance.Settlement
 import com.gnesny.tripsplit.core.domain.model.CurrencyCode
 import com.gnesny.tripsplit.core.domain.model.Money
 import com.gnesny.tripsplit.core.domain.model.NewExpense

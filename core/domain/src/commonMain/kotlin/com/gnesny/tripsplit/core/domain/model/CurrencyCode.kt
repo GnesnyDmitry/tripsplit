@@ -13,6 +13,7 @@ value class CurrencyCode private constructor(val value: String) {
     override fun toString(): String = value
 
     companion object {
+        private const val CODE_LENGTH = 3
         private val ZERO_DECIMAL_CURRENCIES = setOf("ISK", "JPY", "KRW", "VND", "CLP", "HUF")
 
         val EUR = of("EUR")
@@ -20,7 +21,7 @@ value class CurrencyCode private constructor(val value: String) {
 
         fun of(code: String): CurrencyCode {
             val normalized = code.trim().uppercase()
-            require(normalized.length == 3 && normalized.all { it in 'A'..'Z' }) {
+            require(normalized.length == CODE_LENGTH && normalized.all { it in 'A'..'Z' }) {
                 "Invalid ISO 4217 currency code: '$code'"
             }
             return CurrencyCode(normalized)

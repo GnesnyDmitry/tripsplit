@@ -174,7 +174,11 @@ private fun TripCardItem(
                     Text(
                         text = stringResource(
                             Res.string.trips_card_summary,
-                            pluralStringResource(Res.plurals.trips_member_count, trip.memberNames.size, trip.memberNames.size),
+                            pluralStringResource(
+                                Res.plurals.trips_member_count,
+                                trip.memberNames.size,
+                                trip.memberNames.size
+                            ),
                             pluralStringResource(Res.plurals.trips_expense_count, trip.expenseCount, trip.expenseCount),
                         ),
                         style = MaterialTheme.typography.bodyMedium,

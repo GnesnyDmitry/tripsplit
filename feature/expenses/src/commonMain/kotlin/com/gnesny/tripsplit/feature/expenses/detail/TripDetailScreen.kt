@@ -205,7 +205,11 @@ private fun ExpenseRowItem(expense: ExpenseRow) {
                 text = stringResource(
                     Res.string.trip_detail_row_subtitle,
                     stringResource(Res.string.trip_detail_paid_by, expense.paidByName),
-                    pluralStringResource(Res.plurals.trip_detail_split_count, expense.participantCount, expense.participantCount),
+                    pluralStringResource(
+                        Res.plurals.trip_detail_split_count,
+                        expense.participantCount,
+                        expense.participantCount
+                    ),
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

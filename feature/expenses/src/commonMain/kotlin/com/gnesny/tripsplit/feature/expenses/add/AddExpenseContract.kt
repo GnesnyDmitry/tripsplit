@@ -24,7 +24,10 @@ data class AddExpenseState(
 
     /** Approximate equal share, shown as a hint while the user edits the split. */
     val sharePerPerson: Money?
-        get() = amount?.takeIf { splitAmong.isNotEmpty() }?.let { it.copy(minorUnits = it.minorUnits / splitAmong.size) }
+        get() {
+            val total = amount ?: return null
+            return if (splitAmong.isEmpty()) null else total.copy(minorUnits = total.minorUnits / splitAmong.size)
+        }
 
     val canSave: Boolean
         get() = title.isNotBlank() && amount != null && paidBy != null && splitAmong.isNotEmpty() && !isSaving

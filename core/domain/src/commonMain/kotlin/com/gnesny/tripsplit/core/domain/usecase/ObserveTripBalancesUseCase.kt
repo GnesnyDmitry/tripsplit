@@ -2,8 +2,8 @@ package com.gnesny.tripsplit.core.domain.usecase
 
 import com.gnesny.tripsplit.core.domain.balance.BalanceCalculator
 import com.gnesny.tripsplit.core.domain.balance.BalanceResult
-import com.gnesny.tripsplit.core.domain.balance.Settlement
 import com.gnesny.tripsplit.core.domain.balance.SettleUpPlanner
+import com.gnesny.tripsplit.core.domain.balance.Settlement
 import com.gnesny.tripsplit.core.domain.model.ExchangeRates
 import com.gnesny.tripsplit.core.domain.model.Expense
 import com.gnesny.tripsplit.core.domain.model.Trip

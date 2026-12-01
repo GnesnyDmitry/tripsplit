@@ -58,14 +58,14 @@ import org.koin.core.parameter.parametersOf
 @Composable
 fun AddExpenseRoute(
     tripId: TripId,
-    onFinished: () -> Unit,
+    onFinish: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AddExpenseViewModel = koinViewModel { parametersOf(tripId) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     ObserveEffects(viewModel.effects) { effect ->
         when (effect) {
-            AddExpenseEffect.ExpenseSaved, AddExpenseEffect.NavigateBack -> onFinished()
+            AddExpenseEffect.ExpenseSaved, AddExpenseEffect.NavigateBack -> onFinish()
         }
     }
     AddExpenseScreen(state = state, onIntent = viewModel::onIntent, modifier = modifier)
