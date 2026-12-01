@@ -1,5 +1,5 @@
 plugins {
-    id("tripsplit.kmp.library")
+    id("tripsplit.kmp.compose")
 }
 
 kotlin {
