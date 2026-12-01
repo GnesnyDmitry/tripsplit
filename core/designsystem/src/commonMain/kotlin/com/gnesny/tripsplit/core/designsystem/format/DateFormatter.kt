@@ -4,6 +4,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format
 import kotlinx.datetime.format.MonthNames
+import kotlinx.datetime.format.Padding
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
@@ -11,7 +12,7 @@ import kotlin.time.Instant
 object DateFormatter {
 
     private val dayMonth = LocalDate.Format {
-        day()
+        day(padding = Padding.NONE)
         char(' ')
         monthName(MonthNames.ENGLISH_ABBREVIATED)
     }
