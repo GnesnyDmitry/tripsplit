@@ -11,11 +11,12 @@ TripSplit is a small but complete Kotlin Multiplatform app: the domain and data 
 Compose UI are shared, and Android is the shipping target. It was built as a portfolio project to show how I
 structure a production-style KMP codebase.
 
-<p align="center"><img src="docs/demo.gif" width="260" alt="Demo: create a trip, add expenses in EUR and USD, settle up"/></p>
+<p align="center"><img src="docs/demo.gif" width="280" alt="Demo: open a trip, add an expense, watch the totals and chart update, settle up"/></p>
 
-| Trips | Trip expenses | Add expense | Settle up |
+| Trips | Trip | Add expense | Settle up |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/1_trips.png" width="200"/> | <img src="docs/screenshots/2_trip_detail.png" width="200"/> | <img src="docs/screenshots/3_add_expense.png" width="200"/> | <img src="docs/screenshots/4_settle_up.png" width="200"/> |
+| <img src="docs/screenshots/5_trips_dark.png" width="200"/> | <img src="docs/screenshots/6_trip_detail_dark.png" width="200"/> | | <img src="docs/screenshots/7_settle_up_dark.png" width="200"/> |
 
 ## Features
 
@@ -26,6 +27,20 @@ structure a production-style KMP codebase.
 - **Settle up**: net balances per person and a short list of suggested transfers (at most `n − 1`).
 - **Exact money math**: amounts are stored as `Long` minor units, never `Double`. Leftover cents are spread
   deterministically, so balances always sum to exactly zero.
+
+## Design
+
+Everything visual is drawn in Compose, with no image assets:
+
+- **Generated trip covers**: every trip gets a stable travel-poster landscape (sky gradient, sun, mountains, waves
+  or hills) picked from its id and drawn on a `Canvas`. The cover morphs from the list card into the trip header
+  with a shared-element transition.
+- **Charts on Canvas**: a "who paid" donut that sweeps in, and diverging balance bars that spring from zero.
+- **Motion with meaning**: totals count up to new values with tabular figures (no jitter), list items cascade in
+  and animate on insert and delete, screens slide and fade, the FAB collapses on scroll. Each animation plays
+  once: returning to a screen only animates what changed.
+- **Illustrated empty states**, light and dark theme, edge-to-edge with the trip cover behind the status bar.
+- **Expressive type**: Plus Jakarta Sans ExtraBold display sizes with tight tracking, open-tracked overlines.
 
 ## Architecture
 
@@ -52,7 +67,7 @@ graph TD
 | --- | --- |
 | `core:domain` | Pure Kotlin: `Money`, `CurrencyConverter`, `BalanceCalculator`, `SettleUpPlanner`, repository contracts, use cases |
 | `core:data` | SQLDelight schema and repositories, Frankfurter client on Ktor, offline-first rates cache, platform drivers and engines |
-| `core:designsystem` | Material 3 theme (custom palette, Plus Jakarta Sans), reusable components, money and date formatting |
+| `core:designsystem` | Material 3 theme (light and dark, Plus Jakarta Sans), trip covers, Canvas charts and illustrations, motion helpers, money and date formatting |
 | `core:mvi` | `MviViewModel<State, Intent, Effect>` base class and the effect collector |
 | `core:testing` | In-memory fakes and the Main-dispatcher test base, shared by all test suites |
 | `feature:*` | Screen contracts (sealed intents and effects), ViewModels, stateless Compose screens, Koin modules |
@@ -88,7 +103,8 @@ graph TD
 - **Data**: SQL repositories against in-memory SQLite, and the rates repository against a mocked HTTP engine
   (success, HTTP error, network error, malformed payload).
 - **ViewModels**: every screen, tested with Turbine against fakes (state transitions, validation, effects).
-- **Screenshots**: Roborazzi renders every screen on the JVM. The images above are produced by these tests.
+- **Screenshots**: Roborazzi renders every screen on the JVM in light and dark theme, plus the empty and
+  all-settled states, into golden images in `androidApp/screenshots`. The images above are taken on an emulator.
 
 ## Run it
 
@@ -97,7 +113,7 @@ Requirements: JDK 17 and the Android SDK (API 36).
 ```bash
 ./gradlew :androidApp:installDebug                # build and install on a device or emulator
 ./gradlew detekt allTests :androidApp:testDebugUnitTest   # static analysis and all tests
-./gradlew :androidApp:recordRoborazziDebug        # regenerate docs/screenshots
+./gradlew :androidApp:recordRoborazziDebug        # regenerate the golden images
 ```
 
 iOS: the shared module exports the `TripSplitShared` framework with `MainViewController()` on macOS hosts.
